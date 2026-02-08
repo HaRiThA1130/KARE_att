@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid-2" style="margin-top:6px;">
+  <div class="card">
+    <div class="tag">Attendance</div>
+    <h1>Mark attendance</h1>
+    {% if stage == 'verify' %}
+      <p>Enrollment found for <strong>{{ found_user.name }}</strong> ({{ found_user.reg }}). Confirm face verification to proceed.</p>
+      <form method="post">
+        <input type="hidden" name="step" value="verify" />
+        <input type="hidden" name="reg" value="{{ found_user.reg }}" />
+        <input type="hidden" name="name" value="{{ found_user.name }}" />
+        <button class="btn primary" type="submit">Simulate Face Verification</button>
+        <a class="btn text" href="{{ url_for('attendance') }}">Start over</a>
+      </form>
+    {% else %}
+      <p>Enter your registration number to look up your enrollment and proceed to face verification.</p>
+      <form method="post">
+        <input type="hidden" name="step" value="lookup" />
+        <div>
+          <label for="reg">Registration number</label>
+          <input id="reg" name="reg" required />
+        </div>
+        <button class="btn primary" type="submit">Lookup</button>
+      </form>
+    {% endif %}
+    <p class="muted">Your device IP will be recorded. Subnet checks are simulated; ensure you are on campus Wi‑Fi.</p>
+  </div>
+  <div class="card">
+    <div class="tag">Status</div>
+    <h2>Server URL</h2>
+    <p>{{ server_url or 'Not set. Go to Settings.' }}</p>
+    <h2>Today</h2>
+    <p>{{ today }}</p>
+    <h2>Recent attendance</h2>
+    <ul style="padding-left:16px; color: var(--muted);">
+      {% for row in recent %}
+        <li>{{ row['Time'] }} — {{ row['Name'] }} ({{ row['RegNo'] }}) via {{ row['Method'] }} @ {{ row['IP'] }}</li>
+      {% else %}
+        <li>No records yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

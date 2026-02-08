@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="grid-2" style="margin-top:20px; gap:18px;">
+  <div class="card" style="padding:28px; position:relative; overflow:hidden;">
+    <div class="tag">KARE Attendance</div>
+    <h1 style="font-size:32px; margin-top:8px;">Smart, secure, and real.</h1>
+    <p class="muted">Network-validated, face-verified attendance built for KARE. Stops proxy, fixes manual errors, and records every check-in with proof.</p>
+    <div class="row" style="gap:12px; margin-top:10px; flex-wrap:wrap;">
+      <a class="btn primary" href="{{ url_for('attendance') }}">Mark Attendance</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">Login Portal</a>
+      <a class="btn text" href="#flow">See how it works</a>
+    </div>
+    <div class="pill-row" style="margin-top:12px;">
+      <span class="tag">Proxy-proof</span>
+      <span class="tag">Subnet aware</span>
+      <span class="tag">Face verified</span>
+      <span class="tag">Audit-ready</span>
+    </div>
+    <div style="position:absolute; right:-40px; top:-40px; width:160px; height:160px; background: radial-gradient(circle, rgba(79,70,229,0.12), transparent 60%);"></div>
+  </div>
+  <div class="card" style="padding:24px;">
+    <div class="tag">Fast start</div>
+    <h2 style="margin:8px 0 8px;">Download & connect</h2>
+    <p>Use validated Wi‑Fi. Set server URL (e.g., 10.12.45.68:5000) in Settings and run connectivity check.</p>
+    <div class="row" style="gap:10px; flex-wrap:wrap;">
+      <a class="btn primary" href="{{ url_for('settings') }}">Open Settings</a>
+      <a class="btn ghost" href="{{ url_for('register') }}">Enroll now</a>
+    </div>
+    <h2 style="margin:16px 0 6px;">Then verify</h2>
+    <p>Login with email/password, enter reg. number, face-verify, and get instant confirmation.</p>
+  </div>
+</section>
+
+<section style="margin-top:18px;" class="grid-3">
+  <div class="card">
+    <div class="row" style="gap:10px; align-items:center;"><span class="icon-bubble">🔒</span><h3 style="margin:0;">Secure by design</h3></div>
+    <p class="muted">Subnet validation, auth, face check, and audit trail for every mark.</p>
+  </div>
+  <div class="card">
+    <div class="row" style="gap:10px; align-items:center;"><span class="icon-bubble">⚡</span><h3 style="margin:0;">Fast & simple</h3></div>
+    <p class="muted">2-click start: Settings → Enroll → Verify. Clear CTAs and guidance.</p>
+  </div>
+  <div class="card">
+    <div class="row" style="gap:10px; align-items:center;"><span class="icon-bubble">🎯</span><h3 style="margin:0;">Built for KARE</h3></div>
+    <p class="muted">Defaults match KARE network, rollout policy, and faculty needs.</p>
+  </div>
+</section>
+
+<section id="about" class="card" style="margin-top:18px;">
+  <div class="tag">About</div>
+  <h2>Why this exists</h2>
+  <p>Purpose-built for KARE to eliminate proxy attendance, manual register errors, and wasted time. Every check-in is validated, verified, and transparent.</p>
+</section>
+
+<section id="flow" style="margin-top:18px;">
+  <div class="tag">How it works</div>
+  <h2 style="margin:8px 0 4px;">5-step KARE flow</h2>
+  <p class="muted">Network validation → Enrollment → Secure login → Face verification → Attendance confirmation.</p>
+  <div class="grid-3" style="margin-top:10px;">
+    <div class="card"><h3>1) Network validation</h3><p>Connect to official KARE Wi‑Fi and open the server URL.</p></div>
+    <div class="card"><h3>2) Enrollment</h3><p>Register with email, password, and registration number.</p></div>
+    <div class="card"><h3>3) Secure login</h3><p>Authenticate before any attendance action.</p></div>
+    <div class="card"><h3>4) Face verification</h3><p>Stored enrollment data verifies identity (proxy-proof).</p></div>
+    <div class="card"><h3>5) Confirmation</h3><p>Attendance recorded with time, method, and IP for audit.</p></div>
+  </div>
+</section>
+
+<section id="security" style="margin-top:18px;">
+  <div class="tag">Security & validation</div>
+  <h2>Built to prevent proxy and errors</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Subnet/Wi‑Fi validation</h3><p>Only on official campus network.</p></div>
+    <div class="card"><h3>Face verification</h3><p>Identity check with enrollment data.</p></div>
+    <div class="card"><h3>Login authentication</h3><p>Email + password before actions.</p></div>
+    <div class="card"><h3>Local date validation</h3><p>Blocks backdating and mismatched time.</p></div>
+    <div class="card"><h3>Server recording</h3><p>Every event logged with method and IP.</p></div>
+    <div class="card"><h3>Audit trail</h3><p>Dispute-ready records for faculty.</p></div>
+  </div>
+</section>
+
+<section id="students" class="grid-2" style="margin-top:18px;">
+  <div class="card">
+    <div class="tag">Student experience</div>
+    <h2>Simple, secure, transparent</h2>
+    <ul style="color: var(--muted); padding-left: 18px; line-height:1.6;">
+      <li>Clear instructions and validated network.</li>
+      <li>Face verification before mark.</li>
+      <li>Immediate success confirmation.</li>
+      <li>Proof reduces confusion.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="tag">Transparency & fairness</div>
+    <h2>Proxy-proof and accountable</h2>
+    <p>Attendance is recorded only after validation, cutting proxy attempts and manual errors while keeping students informed.</p>
+  </div>
+</section>
+
+<section id="faculty" style="margin-top:18px;">
+  <div class="tag">Faculty dashboard</div>
+  <h2>Live visibility</h2>
+  <p class="muted">Present list with registration number, method, and IP. Refresh to update.</p>
+  <div class="card">
+    <table class="table">
+      <thead><tr><th>Name</th><th>Reg No</th><th>Time</th><th>Method</th><th>IP</th></tr></thead>
+      <tbody>
+        <tr><td class="good">Live example</td><td>22KARE1234</td><td>09:12:44</td><td>Face</td><td>10.12.45.21</td></tr>
+        <tr><td class="good">Live example</td><td>22KARE2234</td><td>09:14:02</td><td>Face</td><td>10.12.45.22</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kare-only" class="card" style="margin-top:18px;">
+  <div class="tag">KARE-only deployment</div>
+  <h2>Built for KARE network and policy</h2>
+  <p>Runs against the official server URL and validated Wi‑Fi. Anyone can use guest mode, but enforcement ties to KARE environment.</p>
+</section>
+
+<section id="contact" style="margin-top:18px;">
+  <div class="grid-3">
+    <div class="card"><div class="tag">Support</div><h3>Student support</h3><p>Login or verification issues.</p><p class="good">support@kare-attendance.example</p></div>
+    <div class="card"><div class="tag">Faculty</div><h3>Faculty help</h3><p>Dashboard and class lists.</p><p class="good">faculty@kare-attendance.example</p></div>
+    <div class="card"><div class="tag">Technical</div><h3>Technical assistance</h3><p>Server URL, subnet allowlists, uptime.</p><p class="good">tech@kare-attendance.example</p></div>
+  </div>
+</section>
+
+<section style="margin-top:18px;">
+  <div class="card" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+    <div>
+      <div class="tag">Ready</div>
+      <h2 style="margin:8px 0 6px;">Start marking attendance now</h2>
+      <p class="muted">Connect to KARE Wi‑Fi → open the server URL → enroll → login → face verify.</p>
+    </div>
+    <div class="row" style="gap:10px;">
+      <a class="btn primary" href="{{ url_for('attendance') }}">Mark Attendance</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">Login Portal</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

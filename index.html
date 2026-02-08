@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARE Attendance | Smart, Secure, Real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1224;
+      --bg2: #0f172a;
+      --panel: #0f172a;
+      --card: #111a30;
+      --text: #e5e7ef;
+      --muted: #94a3b8;
+      --brand: #7c3aed;
+      --brand-2: #2563eb;
+      --accent: #10b981;
+      --border: rgba(255,255,255,0.08);
+      --radius: 18px;
+      --shadow: 0 22px 60px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(124,58,237,0.18), transparent 28%),
+                  radial-gradient(circle at 80% 0%, rgba(37,99,235,0.18), transparent 28%),
+                  linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    header { max-width: 1200px; margin: 0 auto; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; }
+    nav { display: flex; gap: 18px; align-items: center; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+    nav a:hover { color: #fff; }
+    .logo { font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .badge { background: rgba(255,255,255,0.08); padding: 6px 10px; border-radius: 999px; font-weight: 700; border: 1px solid var(--border); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; font-weight: 700; transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease; }
+    .btn.primary { background: linear-gradient(120deg, var(--brand), var(--brand-2)); color: #fff; box-shadow: var(--shadow); }
+    .btn.ghost { background: rgba(255,255,255,0.06); border-color: var(--border); color: #fff; }
+    .btn.text { background: transparent; color: var(--muted); padding: 8px 10px; }
+    .btn:hover { transform: translateY(-1px); }
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 28px 80px; }
+    section { margin: 72px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+    h1 { margin: 10px 0 12px; font-size: 38px; line-height: 1.2; }
+    h2 { margin: 8px 0 10px; }
+    h3 { margin: 6px 0 8px; }
+    p { color: var(--muted); margin: 8px 0 14px; }
+    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; align-items: center; margin-top: 12px; }
+    .hero-left { padding: 34px; background: linear-gradient(145deg, rgba(124,58,237,0.15), rgba(37,99,235,0.08)), var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .hero-right { display: grid; gap: 12px; }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: 0.08em; font-size: 12px; text-transform: uppercase; }
+    .lede { color: #cbd5e1; font-size: 17px; max-width: 640px; }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 999px; padding: 9px 12px; font-weight: 700; color: #e0e7ff; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .stepper { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; counter-reset: step; }
+    .step { position: relative; padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; top: 14px; left: 14px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(120deg, var(--brand), var(--brand-2)); color: #fff; font-weight: 800; display: grid; place-items: center; }
+    .step h3 { margin-top: 6px; padding-left: 44px; }
+    .step p { padding-left: 44px; margin-top: 4px; }
+    .table { width: 100%; border-collapse: collapse; }
+    .table th, .table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); color: #e2e8f0; }
+    .highlight { color: #f8fafc; font-weight: 800; }
+    footer { color: var(--muted); text-align: center; padding: 40px 0 20px; font-size: 14px; }
+    @media (max-width: 720px) {
+      header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="badge">KARE</span>
+      <span>KARE Attendance</span>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#flow">How it works</a>
+      <a href="#security">Security</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#contact">Contact</a>
+      <a class="btn text" href="/login">Login Portal</a>
+      <a class="btn primary" href="/attendance">Mark Attendance</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">Smart. Secure. KARE-only.</div>
+        <h1>KARE Attendance</h1>
+        <p class="lede">Network-validated, face-verified attendance built for KARE. Stops proxy attempts, fixes manual errors, and records every check-in with proof.</p>
+        <div class="pill-row" style="margin: 12px 0 16px;">
+          <span class="pill">Proxy-blocked</span>
+          <span class="pill">Subnet aware</span>
+          <span class="pill">Face verified</span>
+          <span class="pill">Real-time confirmation</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" href="/attendance">Mark Attendance</a>
+          <a class="btn ghost" href="/login">Login Portal</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="card">
+          <div class="eyebrow">What it solves</div>
+          <p>Proxy attendance, manual register mistakes, time wastage, and attendance disputes.</p>
+          <div class="pill-row">
+            <span class="pill">Face + subnet check</span>
+            <span class="pill">Login authentication</span>
+            <span class="pill">Local date validation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Instant clarity for students</h3>
+          <p>Join validated Wi‑Fi → open server URL → enroll once → login → face verify → confirmed.</p>
+          <div class="pill-row">
+            <span class="pill">2s confirmation</span>
+            <span class="pill">Audit-ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="card">
+        <div class="eyebrow">About</div>
+        <h2>Why KARE Attendance exists</h2>
+        <p>Purpose-built for KARE to eliminate proxy attendance, manual register errors, and wasted time. Every check-in is validated, verified, and transparent.</p>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="eyebrow">System flow</div>
+      <h2>How KARE Attendance works</h2>
+      <p class="muted">A clear 5-step flow that mirrors the real system.</p>
+      <div class="stepper">
+        <div class="step">
+          <h3>Network validation</h3>
+          <p>Connect to official KARE Wi‑Fi and access the server URL (e.g., 10.12.45.68:5000).</p>
+        </div>
+        <div class="step">
+          <h3>Student enrollment</h3>
+          <p>First-time users register with email, password, and registration number.</p>
+        </div>
+        <div class="step">
+          <h3>Secure login</h3>
+          <p>Students log in and verify their registration number against enrollment.</p>
+        </div>
+        <div class="step">
+          <h3>Face verification</h3>
+          <p>The system checks stored enrollment data to verify identity (proxy-proof).</p>
+        </div>
+        <div class="step">
+          <h3>Attendance confirmation</h3>
+          <p>On success, attendance is recorded with time, IP, and method.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="eyebrow">Security & validation</div>
+      <h2>Built to prevent proxy and errors</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Subnet/Wi‑Fi validation</h3><p>Restrict to official campus network before any check-in is accepted.</p></div>
+        <div class="card"><h3>Face verification</h3><p>Identity check using stored enrollment data; liveness-ready design.</p></div>
+        <div class="card"><h3>Login authentication</h3><p>Email + password auth before any attendance action.</p></div>
+        <div class="card"><h3>Local date validation</h3><p>Matches local date/time to attendance window to stop backdating.</p></div>
+        <div class="card"><h3>Server-side recording</h3><p>Every event stored with method, timestamp, and IP for audit.</p></div>
+        <div class="card"><h3>Audit trail</h3><p>Track who, when, where (IP/subnet) for dispute-free records.</p></div>
+      </div>
+    </section>
+
+    <section id="students">
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow">Student experience</div>
+          <h2>Simple, secure, transparent</h2>
+          <p>Clear instructions, fast confirmation, and proof of attendance visible instantly.</p>
+          <ul style="color: var(--muted); padding-left: 18px;">
+            <li>Easy enrollment + login</li>
+            <li>Face verification before mark</li>
+            <li>Immediate success confirmation</li>
+            <li>No confusion about status</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Transparency</div>
+          <h2>Fair, proxy-proof attendance</h2>
+          <p>Attendance is recorded only after validation. Reduces proxy attempts and manual errors while keeping students informed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faculty">
+      <div class="eyebrow">Faculty dashboard</div>
+      <h2>Live visibility for faculty</h2>
+      <div class="card">
+        <p class="muted">Present list with registration number, IP address, method, and time. Designed for real classes.</p>
+        <table class="table">
+          <thead>
+            <tr><th>Name</th><th>Reg No</th><th>Time</th><th>Method</th><th>IP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="highlight">Live example</td><td>22KARE1234</td><td>09:12:44</td><td>Face</td><td>10.12.45.21</td></tr>
+            <tr><td class="highlight">Live example</td><td>22KARE2234</td><td>09:14:02</td><td>Face</td><td>10.12.45.22</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="kare-only">
+      <div class="card">
+        <div class="eyebrow">KARE-only deployment</div>
+        <h2>Built for KARE network and policy</h2>
+        <p>Runs against the official server URL and validated Wi‑Fi. Anyone can use the system, but enforcement is tied to KARE environment.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="grid-3">
+        <div class="card">
+          <div class="eyebrow">Support</div>
+          <h3>Student support</h3>
+          <p>Issues with login or face verification.</p>
+          <p class="highlight">support@kare-attendance.example</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Faculty</div>
+          <h3>Faculty help</h3>
+          <p>Dashboard access, class lists, and auditing.</p>
+          <p class="highlight">faculty@kare-attendance.example</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Technical</div>
+          <h3>Technical assistance</h3>
+          <p>Server URL, subnet allowlists, and uptime.</p>
+          <p class="highlight">tech@kare-attendance.example</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="card" style="display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+      <div>
+        <div class="eyebrow">Ready</div>
+        <h2>Start marking attendance now</h2>
+        <p class="muted">Connect to KARE Wi‑Fi → open the server URL → enroll → login → face verify.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" href="/attendance">Mark Attendance</a>
+        <a class="btn ghost" href="/login">Login Portal</a>
+      </div>
+    </div>
+
+    <footer>
+      KARE Attendance — Smart, secure, and fair. Subnet-aware • Face-verified • Audit-ready.
+    </footer>
+  </div>
+</body>
+</html>

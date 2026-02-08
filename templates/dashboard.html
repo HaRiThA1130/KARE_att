@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="tag">Faculty dashboard</div>
+  <h1>Live attendance</h1>
+  <p class="muted">Shows present records with method and device IP. Refresh to update.</p>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Reg No</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Method</th>
+        <th>IP</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>{{ row['Name'] }}</td>
+          <td>{{ row['RegNo'] }}</td>
+          <td>{{ row['Date'] }}</td>
+          <td>{{ row['Time'] }}</td>
+          <td>{{ row['Method'] }}</td>
+          <td>{{ row['IP'] }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">No attendance yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

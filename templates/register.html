@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="tag">Enroll</div>
+  <h1>Create your account</h1>
+  <form method="post">
+    <div>
+      <label for="name">Full name</label>
+      <input id="name" name="name" required />
+    </div>
+    <div>
+      <label for="reg">Registration number</label>
+      <input id="reg" name="reg" required />
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+    </div>
+    <div class="muted">By enrolling you consent to face verification for attendance. This is a demo flow.</div>
+    <button class="btn primary" type="submit">Register</button>
+    <a class="btn text" href="{{ url_for('login') }}">Back to login</a>
+  </form>
+</div>
+{% endblock %}

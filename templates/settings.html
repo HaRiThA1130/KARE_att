@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid-2" style="margin-top:6px;">
+  <div class="card">
+    <div class="tag">Server connection</div>
+    <h1>Set and test your server URL</h1>
+    <p>Example: 10.12.45.68:5000. We store this for the current session only.</p>
+    <form method="post">
+      <div>
+        <label for="server_url">Server URL</label>
+        <input id="server_url" name="server_url" value="{{ server_url or '' }}" placeholder="10.12.45.68:5000" required />
+      </div>
+      <button class="btn primary" type="submit">Save URL</button>
+      {% if ping_result %}
+        <div class="muted" style="margin-top:10px;">Ping status: {{ ping_result }}</div>
+      {% elif server_url %}
+        <div class="muted" style="margin-top:10px;">Saved: {{ server_url }} (run ping by saving again)</div>
+      {% endif %}
+    </form>
+  </div>
+  <div class="card">
+    <div class="tag">Wi‑Fi validation</div>
+    <h2>Use validated campus Wi‑Fi</h2>
+    <p>Connect to the approved SSID before marking attendance. For subnet-restricted mode, ensure you are on a campus IP range.</p>
+    <div class="grid-3">
+      <div>
+        <h3>Step 1</h3>
+        <p>Join campus Wi‑Fi (validated SSID).</p>
+      </div>
+      <div>
+        <h3>Step 2</h3>
+        <p>Enter the server URL shared by IT (e.g., 10.12.45.68:5000).</p>
+      </div>
+      <div>
+        <h3>Step 3</h3>
+        <p>Run a ping test from this page. If it fails, recheck Wi‑Fi or VPN.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
